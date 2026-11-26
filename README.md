@@ -1,14 +1,14 @@
 # Rewise for Home Assistant
 
-Control your Rewise Air A2 air conditioners and learned remotes directly over your home network.
+Control your Rewise Air (A2 and A3) air conditioners and learned remotes directly over your home network.
 
 <!-- Add a real Home Assistant screenshot after the first device validation. -->
 
-Tested on a real Air A2 with Home Assistant 2026.10. You need a Rewise app version with Air A2 → Settings → Home Assistant.
+Rewise Air A2 and A3 run the same firmware, so the integration works the same on both. Tested on a real Rewise Air A2 with Home Assistant 2026.10. You need a Rewise app version with Rewise Air → Settings → Home Assistant.
 
 ## What you need
 
-A Rewise Air A2 set up in the Rewise app, Home Assistant 2025.2 or later. On Home Assistant 2026.11 or later you install it from the built-in Marketplace; on older versions you need HACS. Home Assistant and Rewise Air must be able to reach each other on your network. Automated tests run on Home Assistant 2026.10.4; 2025.2 is the first version with every Home Assistant feature this integration uses, but it has not been run on it.
+A Rewise Air (A2 or A3) set up in the Rewise app, Home Assistant 2025.2 or later. On Home Assistant 2026.11 or later you install it from the built-in Marketplace; on older versions you need HACS. Home Assistant and Rewise Air must be able to reach each other on your network. Automated tests run on Home Assistant 2026.10.4; 2025.2 is the first version with every Home Assistant feature this integration uses, but it has not been run on it.
 
 ## Install
 
@@ -29,11 +29,11 @@ Home Assistant then opens the Rewise setup straight away. No restart is needed.
 ## Add your Rewise Air
 
 1. Start the setup: it opens by itself after a Marketplace install. Otherwise go to Settings → Devices & services and either select **Add** on the Rewise Air under **Discovered**, or select **Add integration** → **Rewise**.
-2. Rewise looks for your Air A2 on the network. Choose it from the list.
-3. In the Rewise app, open your Air A2 → Settings → Home Assistant → **Copy Code**.
+2. Rewise looks for your Rewise Air on the network. Choose it from the list.
+3. In the Rewise app, open your Rewise Air → Settings → Home Assistant → **Copy Code**.
 4. Paste the code into Home Assistant.
 
-If your Air A2 isn't found, choose **Enter IP address or hostname instead** (or you'll be taken there automatically) and enter its address from your router together with the connection code. Use a bare address, without `http://` or a path. Restarting Home Assistant also lets it rediscover the device in the background.
+If your Rewise Air isn't found, choose **Enter IP address or hostname instead** (or you'll be taken there automatically) and enter its address from your router together with the connection code. Use a bare address, without `http://` or a path. Restarting Home Assistant also lets it rediscover the device in the background.
 
 ## What you get
 
@@ -41,7 +41,7 @@ If your Air A2 isn't found, choose **Enter IP address or hostname instead** (or 
 - Room temperature and humidity sensors.
 - The AC extras on your control page in the Rewise app (turbo, display light…): switches when Rewise Air knows their state, buttons when each press toggles the AC. Codes from the Android app include every extra your AC profile supports.
 - A climate entity for each additional AC configured in the app.
-- Buttons for learned TVs, lights, and other remotes associated with this Air A2, and for buttons taught on the main AC's control page in the Rewise iPhone app (named "AC …").
+- Buttons for learned TVs, lights, and other remotes associated with this Rewise Air, and for buttons taught on the main AC's control page in the Rewise iPhone app (named "AC …").
 - Firmware and Wi-Fi signal diagnostics, disabled by default.
 
 ## Good to know
@@ -54,19 +54,19 @@ Everything stays on your network. Commands are serialized at least 1.1 seconds a
 
 ## After a factory reset or new buttons
 
-After resetting and setting up the same Air A2 again, copy a new code. Home Assistant asks you to reauthenticate when the old password stops working.
+After resetting and setting up the same Rewise Air again, copy a new code. Home Assistant asks you to reauthenticate when the old password stops working.
 
 After changing the extras on your control page, or adding, removing, or renaming learned buttons or another AC in the app (the iPhone app shows **Update code** when this is needed), use **Reconfigure** on the Rewise integration and paste a fresh code. The code is a snapshot, not a live sync of your app configuration. Reconfiguration removes controls that are no longer present and preserves your custom names for retained entities.
 
 ## Troubleshooting
 
-**Not discovered:** mDNS may be blocked across VLANs or guest networks. Allow the discovery traffic or use manual setup, and allow Home Assistant to reach the Air A2 on TCP port 80.
+**Not discovered:** mDNS may be blocked across VLANs or guest networks. Allow the discovery traffic or use manual setup, and allow Home Assistant to reach the Rewise Air on TCP port 80.
 
 **Invalid code:** copy the complete `RWHA1.` code again. Do not paste only the shortened preview shown on screen.
 
-**Wrong device:** use the code from the Air A2 you are configuring.
+**Wrong device:** use the code from the Rewise Air you are configuring.
 
-**Cannot connect:** check power, network routing, and the address. Your phone's ability to use cloud control does not establish that Home Assistant can reach the Air A2 locally.
+**Cannot connect:** check power, network routing, and the address. Your phone's ability to use cloud control does not establish that Home Assistant can reach the Rewise Air locally.
 
 **Busy:** wait a moment. Learning or another controller may be using the transmitter.
 
@@ -74,7 +74,7 @@ After changing the extras on your control page, or adding, removing, or renaming
 
 ## Privacy
 
-No cloud service is used by this integration. The connection code contains the device password; compression is not encryption. Treat it like a password. Anyone on your Wi-Fi with it can control this Air A2. Local HTTP traffic is not encrypted, so use a trusted network.
+No cloud service is used by this integration. The connection code contains the device password; compression is not encryption. Treat it like a password. Anyone on your Wi-Fi with it can control this Rewise Air. Local HTTP traffic is not encrypted, so use a trusted network.
 
 Home Assistant stores the code in its configuration. Keep configuration files and backups private. Diagnostics omit the encoded code and redact its password, username, learned IR payloads, and sensitive network fields. Never include a real code in an issue or log.
 
