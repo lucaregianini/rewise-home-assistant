@@ -227,3 +227,39 @@ async def test_user_pick_alongside_discovery_flow(
         result["flow_id"], {"device": "A2-TEST01"}
     )
     assert result["step_id"] == "pair"
+
+
+@pytest.mark.parametrize("model", ["Rewise Air A2", "Rewise Air A3"])
+async def test_zeroconf_accepts_a3_boards(hass, model):
+    """A3 boards (A2 firmware 0.3.6) advertise model A2 plus hw=A3 and an A3- ID."""
+    info = ZeroconfServiceInfo(
+        ip_address="192.0.2.3",
+        ip_addresses=["192.0.2.3"],
+        hostname="rewise-air-a3-0b19e4.local.",
+        name="rewise-air-a3-0b19e4._smartachub._tcp.local.",
+        port=80,
+        type="_smartachub._tcp.local.",
+        properties={"model": model, "hw": "A3", "id": "A3-0B19E4"},
+    )
+    result = await hass.config_entries.flow.async_init(
+        "rewise", context={"source": "zeroconf"}, data=info
+    )
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "pair"
+
+
+async def test_zeroconf_refuses_other_devices(hass):
+    info = ZeroconfServiceInfo(
+        ip_address="192.0.2.4",
+        ip_addresses=["192.0.2.4"],
+        hostname="x.local.",
+        name="x._smartachub._tcp.local.",
+        port=80,
+        type="_smartachub._tcp.local.",
+        properties={"model": "Smart AC Hub A1", "id": "A1-0B19E4"},
+    )
+    result = await hass.config_entries.flow.async_init(
+        "rewise", context={"source": "zeroconf"}, data=info
+    )
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "not_rewise_air"

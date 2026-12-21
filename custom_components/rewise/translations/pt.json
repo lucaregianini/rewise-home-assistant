@@ -5,7 +5,7 @@
     "step": {
       "user": {
         "title": "Adicionar Rewise Air",
-        "description": "Abra a aplicação Rewise → o seu Air A2 → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
+        "description": "Abra a aplicação Rewise → o seu Rewise Air → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
         "data": {
           "code": "Código de ligação",
           "host": "Endereço IP ou nome do dispositivo"
@@ -13,35 +13,35 @@
       },
       "pair": {
         "title": "Ligar Rewise Air",
-        "description": "Abra a aplicação Rewise → o seu Air A2 → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
+        "description": "Abra a aplicação Rewise → o seu Rewise Air → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
         "data": {
           "code": "Código de ligação"
         }
       },
       "reauth_confirm": {
         "title": "Voltar a ligar Rewise Air",
-        "description": "Abra a aplicação Rewise → o seu Air A2 → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
+        "description": "Abra a aplicação Rewise → o seu Rewise Air → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
         "data": {
           "code": "Código de ligação"
         }
       },
       "reconfigure": {
         "title": "Atualizar código de ligação",
-        "description": "Abra a aplicação Rewise → o seu Air A2 → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
+        "description": "Abra a aplicação Rewise → o seu Rewise Air → Definições → Home Assistant. Toque em Copy Code e cole-o aqui. Trate este código como uma palavra-passe.",
         "data": {
           "code": "Código de ligação"
         }
       },
       "pick": {
         "title": "Rewise Air encontrado",
-        "description": "Escolha o Rewise Air A2 que pretende adicionar. Não aparece na lista? Escolha a última opção para introduzir o endereço.",
+        "description": "Escolha o Rewise Air que pretende adicionar. Não aparece na lista? Escolha a última opção para introduzir o endereço.",
         "data": {
           "device": "Dispositivo"
         }
       },
       "manual": {
         "title": "Adicionar Rewise Air pelo endereço",
-        "description": "Não foi encontrado nenhum Rewise Air automaticamente. Consulte o endereço IP do Air A2 no seu router (ou reinicie o Home Assistant para que o encontre). Depois, na aplicação Rewise, abra o seu Air A2 → Definições → Home Assistant, toque em Copy Code e cole aqui. Trate o código como uma palavra-passe.",
+        "description": "Não foi encontrado nenhum Rewise Air automaticamente. Consulte o endereço IP do Rewise Air no seu router (ou reinicie o Home Assistant para que o encontre). Depois, na aplicação Rewise, abra o seu Rewise Air → Definições → Home Assistant, toque em Copy Code e cole aqui. Trate o código como uma palavra-passe.",
         "data": {
           "host": "Endereço IP ou nome do anfitrião",
           "code": "Código de ligação"
@@ -56,7 +56,7 @@
     },
     "abort": {
       "already_configured": "Este Rewise Air já está ligado.",
-      "not_rewise_air": "Este dispositivo não é um Rewise Air A2.",
+      "not_rewise_air": "Este dispositivo não é um Rewise Air.",
       "reauth_successful": "O Rewise Air está novamente ligado.",
       "reconfigure_successful": "Código de ligação atualizado.",
       "unique_id_mismatch": "Este código pertence a outro Rewise Air."

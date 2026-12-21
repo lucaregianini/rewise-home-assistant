@@ -1,4 +1,4 @@
-"""Discover and pair Rewise Air A2 devices."""
+"""Discover and pair Rewise Air devices."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import ApiError, AuthFailed, CannotConnect, RewiseAirClient
 from .code import ConnectionCode, InvalidCode, decode_code
-from .const import CONF_CODE, DOMAIN
+from .const import CONF_CODE, DOMAIN, SUPPORTED_MODELS
 from .discovery import async_discover
 
 CONF_DEVICE = "device"
@@ -49,7 +49,7 @@ class RewiseConfigFlow(ConfigFlow, domain=DOMAIN):
         self, discovery_info: ZeroconfServiceInfo
     ) -> ConfigFlowResult:
         props = discovery_info.properties
-        if props.get("model") != "Rewise Air A2" or not props.get("id"):
+        if props.get("model") not in SUPPORTED_MODELS or not props.get("id"):
             return self.async_abort(reason="not_rewise_air")
         self._host = discovery_info.host
         self._device_id = props["id"]

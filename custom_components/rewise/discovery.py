@@ -1,4 +1,4 @@
-"""Find Rewise Air A2 devices on the network while the user adds the integration.
+"""Find Rewise Air devices on the network while the user adds the integration.
 
 Home Assistant only starts listening for an integration's zeroconf types at boot.
 After an install from the Marketplace (or HACS) without a restart, nothing has
@@ -12,16 +12,17 @@ import logging
 
 from homeassistant.core import HomeAssistant
 
+from .const import SUPPORTED_MODELS
+
 _LOGGER = logging.getLogger(__name__)
 
 SERVICE_TYPE = "_smartachub._tcp.local."
-MODEL = "Rewise Air A2"
 BROWSE_SECONDS = 3
 RESOLVE_MS = 3000
 
 
 async def async_discover(hass: HomeAssistant) -> dict[str, str]:
-    """Return {device id: host} for every Rewise Air A2 that answers mDNS."""
+    """Return {device id: host} for every Rewise Air that answers mDNS."""
     try:
         from homeassistant.components import zeroconf
         from zeroconf import IPVersion, ServiceStateChange
@@ -55,7 +56,7 @@ async def async_discover(hass: HomeAssistant) -> dict[str, str]:
                 k.decode(errors="ignore"): (v or b"").decode(errors="ignore")
                 for k, v in info.properties.items()
             }
-            if props.get("model") != MODEL or not props.get("id"):
+            if props.get("model") not in SUPPORTED_MODELS or not props.get("id"):
                 continue
             hosts = info.parsed_scoped_addresses(IPVersion.V4Only) or (
                 info.parsed_scoped_addresses()

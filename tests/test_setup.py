@@ -121,6 +121,7 @@ async def test_only_extras_from_the_app_page(hass, code, status, payload):
             dr.async_get(hass), entry.entry_id
         )
         assert device.serial_number == "A2-TEST01"
+        assert device.model == "Rewise Air A2"
         # The owner adds Swing in the app and pastes a fresh code (Reconfigure).
         payload["extras"] = ["turbo", "light", "swingV"]
         hass.config_entries.async_update_entry(
