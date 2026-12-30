@@ -1,10 +1,17 @@
+![Rewise Air in grey and black](https://raw.githubusercontent.com/lucaregianini/rewise-home-assistant/main/images/hero.png)
+
 # Rewise for Home Assistant
 
-Control your Rewise Air (A2 and A3) air conditioners and learned remotes directly over your home network.
+**Control your air conditioner from Home Assistant with [Rewise Air](https://rewisehome.com), a small device that controls the AC by infrared.** Everything stays on your home network, with no cloud service.
 
-<!-- Add a real Home Assistant screenshot after the first device validation. -->
+## What you get
 
-Rewise Air A2 and A3 run the same firmware, so the integration works the same on both. Tested on a real Rewise Air A2 with Home Assistant 2026.10. You need a Rewise app version with Rewise Air → Settings → Home Assistant.
+- Main air conditioner: power, auto/cool/heat/dry/fan modes, target temperature (17–30 °C), and fan speed.
+- Room temperature and humidity sensors.
+- The AC extras on your control page in the Rewise app (turbo, display light…): switches when Rewise Air knows their state, buttons when each press toggles the AC. Codes from the Android app include every extra your AC profile supports.
+- A climate entity for each additional AC configured in the app.
+- Buttons for learned TVs, lights, and other remotes associated with this Rewise Air, and for buttons taught on the main AC's control page in the Rewise iPhone app (named "AC …").
+- Firmware and Wi-Fi signal diagnostics, disabled by default.
 
 ## What you need
 
@@ -35,14 +42,7 @@ Home Assistant then opens the Rewise setup straight away. No restart is needed.
 
 If your Rewise Air isn't found, choose **Enter IP address or hostname instead** (or you'll be taken there automatically) and enter its address from your router together with the connection code. Use a bare address, without `http://` or a path. Restarting Home Assistant also lets it rediscover the device in the background.
 
-## What you get
-
-- Main air conditioner: power, auto/cool/heat/dry/fan modes, target temperature (17–30 °C), and fan speed.
-- Room temperature and humidity sensors.
-- The AC extras on your control page in the Rewise app (turbo, display light…): switches when Rewise Air knows their state, buttons when each press toggles the AC. Codes from the Android app include every extra your AC profile supports.
-- A climate entity for each additional AC configured in the app.
-- Buttons for learned TVs, lights, and other remotes associated with this Rewise Air, and for buttons taught on the main AC's control page in the Rewise iPhone app (named "AC …").
-- Firmware and Wi-Fi signal diagnostics, disabled by default.
+Rewise Air A2 and A3 run the same firmware, so the integration works the same on both. Tested on a real Rewise Air A2 with Home Assistant 2026.10. You need a Rewise app version with Rewise Air → Settings → Home Assistant.
 
 ## Good to know
 
